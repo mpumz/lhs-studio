@@ -1,0 +1,6 @@
+keys.txt* export-ignore
+.env* export-ignore
+studio/data/** export-ignore
+*.sqlite* export-ignore
+*.db* export-ignore
+*.jsonl export-ignore

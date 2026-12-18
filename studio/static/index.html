@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
+  <title>LHS Studio</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="mark">L</span><span>LHS <b>Studio</b></span></a><div class="top-right"><span class="local-pill"><i></i> Local workspace</span><a href="https://github.com/mpumz/lhs-studio">GitHub ↗</a></div></header>
+  <main>
+    <section class="hero"><div><p class="eyebrow">LOCAL EXPERIMENT WORKBENCH</p><h1>Run a model.<br><em>See what happened.</em></h1><p class="intro">A lightweight workspace for trying local models, tracking runtime and token counts, and keeping results on your machine.</p></div><div class="health" id="health"><span class="pulse"></span><span>Checking Ollama…</span></div></section>
+    <section class="workspace">
+      <div class="panel run-panel"><div class="panel-head"><div><p class="eyebrow">NEW RUN</p><h2>Configure a model run</h2></div><span class="step-badge">01</span></div>
+        <form id="run-form">
+          <label for="model">Local model</label><div class="model-row"><select id="model" required><option value="">Loading available models…</option></select><button class="icon-button" id="refresh" type="button" title="Refresh model list" aria-label="Refresh models">↻</button></div>
+          <div class="label-line"><label for="prompt">Prompt</label><span id="char-count">0 / 20,000</span></div><textarea id="prompt" maxlength="20000" placeholder="Write a task or question for the selected model…" required></textarea>
+          <div class="limit-row"><div><label for="output-limit">Output token limit</label><small>Upper bound for generated tokens</small></div><div class="number-wrap"><input id="output-limit" type="number" min="16" max="2048" value="512"><span>tokens</span></div></div>
+          <button class="primary" id="run-button" type="submit"><span>Start model run</span><b>→</b></button><p class="form-note">Runs execute one at a time. Prompts and outputs are saved locally.</p>
+        </form>
+      </div>
+      <div class="panel result-panel"><div class="panel-head"><div><p class="eyebrow">LATEST RESULT</p><h2 id="result-title">Ready when you are</h2></div><span class="result-icon" id="result-icon">⌁</span></div>
+        <div class="empty-state" id="empty-state"><div class="orbit"><span>✳</span></div><p>Choose a model and start a run.<br>Your response and runtime details will appear here.</p></div>
+        <div class="result-content hidden" id="result-content"><div class="metrics" id="metrics"></div><pre id="response"></pre><details><summary>Run prompt</summary><pre id="saved-prompt"></pre></details></div>
+        <div class="error-box hidden" id="error-box"></div>
+      </div>
+    </section>
+    <section class="panel history-panel"><div class="panel-head history-head"><div><p class="eyebrow">RUN RECORD</p><h2>Recent runs</h2></div><button class="text-button" id="export">Export JSON ↓</button></div><div id="history" class="history-list"><div class="history-empty">Past runs from this machine will be listed here.</div></div></section>
+    <footer><span>LHS Studio · alpha</span><span>Local model runner · Ollama API</span><a href="https://github.com/mpumz/lhs-studio/blob/main/SECURITY.md">Safety notes</a></footer>
+  </main><script src="/app.js" defer></script>
+</body></html>
