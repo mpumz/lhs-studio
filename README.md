@@ -2,7 +2,7 @@
 
 **Run and review local model experiments.**
 
-LHS Studio is an early open-source tool for running local models, observing response time and token counts, keeping run records and reviewing outcomes. The first release is a compact Ollama prompt runner. It does not include MPhil supervisor implementations, thesis material, private traces, benchmark tasks or unpublished results.
+LHS Studio is an early open-source tool for running local models, observing response time and token counts, keeping run records and reviewing outcomes. The first release is a compact Ollama prompt runner. The public repository focuses on this infrastructure and excludes private datasets, traces and unpublished results.
 
 > **Status:** alpha. The first public edition is an infrastructure preview. Do not rely on it for sensitive code or production workloads.
 
